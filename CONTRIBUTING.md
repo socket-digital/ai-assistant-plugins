@@ -11,16 +11,18 @@ This repository is public. Write commit messages and pull requests for anyone to
 3. Validate the plugin:
 
    ```
-   claude plugin validate --strict --profile directory socket-for-practices
+   claude plugin validate --profile directory socket-for-practices
    ```
+
+   A "No icon" warning is expected. Keep images out of the plugin's folder, because the directory refuses a new plugin that has any. The listing's icon is uploaded on the directory's submissions page.
 
 4. Run the automated checks for each skill you changed. They use made-up replies from Socket, so they never touch a real practice, but each run uses your Claude allowance.
 
    ```
-   claude plugin eval socket-for-practices --case <name> --runs 1 --ablation none --trust-plugin --no-publish
+   scripts/eval.sh socket-for-practices --case <name> --runs 1
    ```
 
-   The checks are in `socket-for-practices/evals/`. Add or update one whenever a skill's behaviour changes.
+   The checks are in `evals/socket-for-practices/`. Keep them out of the plugin's folder, because the directory refuses a plugin with too much text. Add or update one whenever a skill's behaviour changes.
 5. Try the changed skill by hand on a test practice.
 6. Open a pull request.
 
