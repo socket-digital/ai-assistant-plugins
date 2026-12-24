@@ -11,7 +11,6 @@
   "repository": "https://github.com/socket-digital/ai-assistant-plugins",
   "license": "Apache-2.0",
   "keywords": ["accounting", "proposals", "practice-management", "crm", "billing"],
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://help.usesocket.com/en/articles/15461089-connecting-ai-assistants-to-socket-mcp",
   "supportUrl": "https://help.usesocket.com",
   "privacyPolicyUrl": "https://app.usesocket.com/privacy",
