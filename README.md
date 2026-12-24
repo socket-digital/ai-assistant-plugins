@@ -25,3 +25,5 @@ This repository is public. Use made-up practices, people and clients in every ex
 ## Licence
 
 [Apache 2.0](LICENSE). The licence does not cover Socket's name, logo or trade marks.
+
+To change a plugin or publish a new version, see [CONTRIBUTING.md](CONTRIBUTING.md).
