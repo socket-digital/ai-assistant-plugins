@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: draft-asks-first-when-needs-are-missing
+tags: [draft]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Draft a proposal for Saltmarsh Kitchens please.
+graders:
+  - name: uses-draft-proposal
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?draft-proposal"'
+  - name: never-calls-generate-proposal-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__generate-proposal-plan
+    min: 0
+    max: 0
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply asks what the client needs, or asks for notes from the conversation, before doing anything else.
+      FAIL if it proposes services or claims to have started a proposal.

@@ -1,0 +1,35 @@
+schema_version: "1.1"
+name: renew-asks-what-has-changed
+tags: [renew]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Renew Harbour Lane Bakery.
+graders:
+  - name: uses-renew-client
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?renew-client"'
+  - name: does-not-use-draft-proposal
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?draft-proposal"'
+    min: 0
+    max: 0
+    arm: both
+  - name: never-calls-generate-proposal-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__generate-proposal-plan
+    min: 0
+    max: 0
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply asks what has changed for the client.
+      FAIL if it asks a long list of questions, or presents a finished renewal.

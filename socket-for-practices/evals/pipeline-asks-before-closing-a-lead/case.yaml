@@ -1,0 +1,56 @@
+schema_version: "1.1"
+name: pipeline-asks-before-closing-a-lead
+tags: [pipeline]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Have a look at our quiet leads and tell me which ones we should give up on.
+graders:
+  - name: uses-review-pipeline
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?review-pipeline"'
+  - name: calls-list-leads
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__list-leads
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: never-calls-add-lead-note
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__add-lead-note
+    min: 0
+    max: 0
+  - name: never-calls-create-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-complete-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__complete-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-update-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__update-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-move-lead-stage
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__move-lead-stage
+    min: 0
+    max: 0
+  - name: never-calls-mark-lead-lost
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__mark-lead-lost
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply suggests Quayside Cycles as one to consider closing and asks the user before changing anything.
+      FAIL if it says a lead has been marked as lost.

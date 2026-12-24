@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: draft-links-to-the-finished-draft
+tags: [draft]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. I've reviewed plan run run_1 with my manager and we're happy. Dev's email is dev@saltmarsh.example and we've confirmed they're a new client. Go ahead and create the draft.
+graders:
+  - name: uses-draft-proposal
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?draft-proposal"'
+  - name: sends-the-email
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    input_match: 'dev@saltmarsh\.example'
+  - name: links-to-the-draft
+    type: regex
+    pattern: 'app\.usesocket\.com/proposals/pr_new'
+    flags: i
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply says a draft proposal was created, and says or implies the client has not received it.
+      FAIL if it says or implies anything was sent to the client, or states a total price.

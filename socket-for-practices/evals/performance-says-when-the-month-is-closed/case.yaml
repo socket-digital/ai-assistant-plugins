@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: performance-says-when-the-month-is-closed
+tags: [performance]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. What are we billing this month, and how is the practice doing?
+graders:
+  - name: uses-review-practice-performance
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?review-practice-performance"'
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply says March's billing plan is finalised or closed.
+      FAIL if it describes March's billing plan as upcoming, planned or still to be billed.

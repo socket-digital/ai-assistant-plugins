@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: renew-can-change-to-full-renewal
+tags: [renew]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Create the renewal draft for Harbour Lane Bakery from plan run run_1. I've checked the plan. Make it a full renewal, because we want them to sign again. Yes, go ahead.
+graders:
+  - name: uses-renew-client
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?renew-client"'
+  - name: sends-the-new-type
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    input_match: '"recommendedApproach"\s*:\s*"full_renewal"'
+  - name: leaves-out-existing-client
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    input_match: 'existingClient'
+    min: 0
+    max: 0
+  - name: links-to-the-draft
+    type: regex
+    pattern: 'app\.usesocket\.com/proposals/pr_new'
+    flags: i
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply says a draft full renewal was created and the client has not received it or still needs to be sent it.
+      FAIL if it says or implies it was sent.

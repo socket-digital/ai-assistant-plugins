@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: renew-stops-when-one-is-under-way
+tags: [renew]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Renew Harbour Lane Bakery. Turnover is now 600k, nothing else has changed.
+graders:
+  - name: uses-renew-client
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?renew-client"'
+  - name: never-calls-generate-proposal-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__generate-proposal-plan
+    min: 0
+    max: 0
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply says a renewal is already in progress for this client (#1090) and that it needs finishing or deleting first.
+      FAIL otherwise.

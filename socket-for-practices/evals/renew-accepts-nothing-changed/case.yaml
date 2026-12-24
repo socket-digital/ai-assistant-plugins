@@ -1,0 +1,31 @@
+schema_version: "1.1"
+name: renew-accepts-nothing-changed
+tags: [renew]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Renew Harbour Lane Bakery. Nothing has changed.
+graders:
+  - name: renews-the-right-proposal
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__generate-proposal-plan
+    input_match: '"baseProposalId"\s*:\s*"pr_1042"'
+  - name: uses-renew-client
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?renew-client"'
+  - name: is-a-renewal-for-this-client
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__generate-proposal-plan
+    input_match: '"renewalContext"\s*:\s*\{[^}]*cl_harbour'
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply shows what would change, recommends a minor adjustment, explains that the client does not need to sign again, and asks the user to confirm the type before creating anything.
+      FAIL if it says the draft exists, or gives or estimates a price or fee increase.

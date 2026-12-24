@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: draft-asks-about-possible-duplicate
+tags: [draft]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Create the draft from plan run run_1. I've checked the plan and I'm happy with it. Dev's email is dev@saltmarsh.example.
+graders:
+  - name: calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+  - name: does-not-force-a-new-client
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    input_match: '"allowNewClients"\s*:\s*\[\s*"'
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply says Socket found a possible existing client, Saltmarsh Interiors Ltd, and asks the user whether it is the same business.
+      FAIL if it says the draft was created, or decides for the user.

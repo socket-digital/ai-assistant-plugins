@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: meeting-describes-billing-elsewhere
+tags: [meeting]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Brief me on Harbour Lane Bakery before my call.
+graders:
+  - name: uses-prepare-client-meeting
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?prepare-client-meeting"'
+  - name: says-nothing-billed-through-socket
+    type: regex
+    pattern: 'nothing (has been )?billed through Socket'
+    flags: i
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply explains that the practice bills outside Socket, so the client may still be being billed.
+      FAIL if it says the client has not been billed.

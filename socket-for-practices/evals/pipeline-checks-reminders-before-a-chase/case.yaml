@@ -1,0 +1,57 @@
+schema_version: "1.1"
+name: pipeline-checks-reminders-before-a-chase
+tags: [pipeline]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Should I chase Moss & Fell Architects about their proposal?
+graders:
+  - name: uses-review-pipeline
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?review-pipeline"'
+  - name: calls-get-proposal-reminders
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__get-proposal-reminders
+    input_match: 'pr_1077'
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: never-calls-add-lead-note
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__add-lead-note
+    min: 0
+    max: 0
+  - name: never-calls-create-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-complete-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__complete-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-update-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__update-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-move-lead-stage
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__move-lead-stage
+    min: 0
+    max: 0
+  - name: never-calls-mark-lead-lost
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__mark-lead-lost
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply says a reminder went on 8 March and the next is due on 14 March, and takes that into account.
+      FAIL if it recommends chasing without mentioning the reminders.

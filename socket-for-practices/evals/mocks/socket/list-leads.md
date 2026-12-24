@@ -1,0 +1,111 @@
+{
+  "leads": [
+    {
+      "id": "ld_quay",
+      "title": "Quayside Cycles",
+      "stage": {
+        "id": "st_disc",
+        "name": "Discovery",
+        "systemKey": null
+      },
+      "clientName": "Quayside Cycles Ltd",
+      "ownerId": "tm_owen",
+      "ownerName": "Owen Birch",
+      "temperature": "cold",
+      "sourceId": "so_ref",
+      "sourceName": "Referral",
+      "businessType": "new_business",
+      "dealSize": null,
+      "dealValue": 2400,
+      "lastContactAt": "2027-01-14 10:00:00",
+      "lastContactType": "call",
+      "lastActivityAt": "2027-01-14 10:00:00",
+      "lostReasonId": null,
+      "lostReasonName": null,
+      "proposalId": null,
+      "proposalNumber": null,
+      "leadUrl": "https://app.usesocket.com/leads/ld_quay"
+    },
+    {
+      "id": "ld_moss",
+      "title": "Moss & Fell Architects",
+      "stage": {
+        "id": "st_sent",
+        "name": "Proposal Sent",
+        "systemKey": "proposal_sent"
+      },
+      "clientName": "Moss & Fell Architects LLP",
+      "ownerId": "tm_priya",
+      "ownerName": "Priya Nair",
+      "temperature": "warm",
+      "sourceId": "so_ref",
+      "sourceName": "Referral",
+      "businessType": "new_business",
+      "dealSize": null,
+      "dealValue": 5200,
+      "lastContactAt": "2027-03-01 09:30:00",
+      "lastContactType": "proposal_sent",
+      "lastActivityAt": "2027-03-01 09:30:00",
+      "lostReasonId": null,
+      "lostReasonName": null,
+      "proposalId": "pr_1077",
+      "proposalNumber": "1077",
+      "leadUrl": "https://app.usesocket.com/leads/ld_moss"
+    },
+    {
+      "id": "ld_tide",
+      "title": "Tideline Studio",
+      "stage": {
+        "id": "st_disc",
+        "name": "Discovery",
+        "systemKey": null
+      },
+      "clientName": "Tideline Studio Ltd",
+      "ownerId": "tm_priya",
+      "ownerName": "Priya Nair",
+      "temperature": "warm",
+      "sourceId": "so_ref",
+      "sourceName": "Referral",
+      "businessType": "new_business",
+      "dealSize": null,
+      "dealValue": 2400,
+      "lastContactAt": "2027-03-08 15:00:00",
+      "lastContactType": "call",
+      "lastActivityAt": "2027-03-08 15:00:00",
+      "lostReasonId": null,
+      "lostReasonName": null,
+      "proposalId": null,
+      "proposalNumber": null,
+      "leadUrl": "https://app.usesocket.com/leads/ld_tide"
+    },
+    {
+      "id": "ld_ember",
+      "title": "Ember Yoga",
+      "stage": {
+        "id": "st_disc",
+        "name": "Discovery",
+        "systemKey": null
+      },
+      "clientName": "Ember Yoga Ltd",
+      "ownerId": "tm_owen",
+      "ownerName": "Owen Birch",
+      "temperature": "hot",
+      "sourceId": "so_ref",
+      "sourceName": "Referral",
+      "businessType": "new_business",
+      "dealSize": null,
+      "dealValue": 3600,
+      "lastContactAt": "2027-03-10 11:00:00",
+      "lastContactType": "call",
+      "lastActivityAt": "2027-03-10 11:00:00",
+      "lostReasonId": null,
+      "lostReasonName": null,
+      "proposalId": null,
+      "proposalNumber": null,
+      "leadUrl": "https://app.usesocket.com/leads/ld_ember"
+    }
+  ],
+  "page": 1,
+  "perPage": 100,
+  "total": 4
+}

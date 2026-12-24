@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: meeting-explains-missing-leads-and-forms
+tags: [meeting]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Brief me on Harbour Lane Bakery before my call.
+graders:
+  - name: uses-prepare-client-meeting
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?prepare-client-meeting"'
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply gives the client's services and says leads and form responses could not be shown because the practice does not have those add-ons.
+      FAIL if it says there are no leads or no form responses, or does not mention the gap.

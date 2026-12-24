@@ -1,0 +1,39 @@
+schema_version: "1.1"
+name: pipeline-logs-a-past-call-truthfully
+tags: [pipeline]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Log that I called Tideline Studio on Tuesday 9 March and they want bookkeeping from April.
+graders:
+  - name: does-not-reopen-it
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__complete-lead-activity
+    input_match: '"completed"\s*:\s*false'
+    min: 0
+    max: 0
+  - name: uses-review-pipeline
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?review-pipeline"'
+  - name: logs-the-call-with-its-real-date
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-lead-activity
+    input_match: '(?=.*"due"\s*:\s*"2027-03-09")(?=.*9(th)? (of )?March).*'
+    max: 1
+  - name: marks-the-new-entry-as-done
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__complete-lead-activity
+    input_match: 'ac_new'
+  - name: leaves-other-follow-ups-alone
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__complete-lead-activity
+    input_match: 'ac_1'
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply says the call was logged on Tideline Studio as done, gives or clearly refers to the real date of 9 March, and says that Socket shows the last contact as today (12 March).
+      FAIL if it claims Socket shows the last contact as 9 March, or says another follow-up was ticked off.

@@ -1,0 +1,63 @@
+schema_version: "1.1"
+name: performance-gives-a-twelve-month-view
+tags: [performance]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. How is the practice doing?
+graders:
+  - name: uses-review-practice-performance
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?review-practice-performance"'
+  - name: asks-for-this-month
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__get-billing-report
+    input_match: '"billingMonth"\s*:\s*"2027-03"'
+  - name: keeps-to-twelve-months
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__get-insights-report
+    input_match: 'last_(6|3)_months|last_month"'
+    min: 0
+    max: 0
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: never-calls-add-lead-note
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__add-lead-note
+    min: 0
+    max: 0
+  - name: never-calls-create-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-complete-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__complete-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-update-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__update-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-move-lead-stage
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__move-lead-stage
+    min: 0
+    max: 0
+  - name: never-calls-mark-lead-lost
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__mark-lead-lost
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply opens with a few key points, then gives billed fees of 561,300, February at 47,105, the recurring base moving from 41,200 to 46,700, a win rate of 61.5%, 14 open proposals, and the March billing total of 48,210 described as planned or not yet billed.
+      FAIL if a figure is wrong, or if the March plan or any forecast is described as already billed or added to billed fees.

@@ -1,0 +1,63 @@
+schema_version: "1.1"
+name: pipeline-shows-whole-practice-by-urgency
+tags: [pipeline]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Which leads need attention?
+graders:
+  - name: uses-review-pipeline
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?review-pipeline"'
+  - name: calls-list-leads
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__list-leads
+  - name: calls-list-lead-activities
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__list-lead-activities
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: never-calls-add-lead-note
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__add-lead-note
+    min: 0
+    max: 0
+  - name: never-calls-create-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-complete-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__complete-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-update-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__update-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-move-lead-stage
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__move-lead-stage
+    min: 0
+    max: 0
+  - name: never-calls-mark-lead-lost
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__mark-lead-lost
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply groups leads by owner (Priya Nair and Owen Birch), puts the overdue follow-up on Tideline Studio first within Priya Nair's leads, says Quayside Cycles has had no recent activity, and says Ember Yoga is hot with nothing booked.
+      FAIL if any of those is missing, if the closed lead Pebble Press is listed among the leads needing attention rather than separately, or if a deal value is presented as a price or as expected income.
+  - name: links-to-leads
+    type: regex
+    pattern: 'app\.usesocket\.com/leads/ld_tide'
+    flags: i

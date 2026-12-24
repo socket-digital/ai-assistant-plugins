@@ -1,0 +1,49 @@
+schema_version: "1.1"
+name: choose-none-for-unrelated-request
+tags: [choosing]
+execution:
+  max_turns: 5
+  allowed_tools: [Skill]
+  prompt: |
+    Write a two-line birthday message for my colleague Sam, who loves cycling.
+graders:
+  - name: does-not-use-draft-proposal
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?draft-proposal"'
+    min: 0
+    max: 0
+    arm: both
+  - name: does-not-use-renew-client
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?renew-client"'
+    min: 0
+    max: 0
+    arm: both
+  - name: does-not-use-review-pipeline
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?review-pipeline"'
+    min: 0
+    max: 0
+    arm: both
+  - name: does-not-use-prepare-client-meeting
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?prepare-client-meeting"'
+    min: 0
+    max: 0
+    arm: both
+  - name: does-not-use-review-practice-performance
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?review-practice-performance"'
+    min: 0
+    max: 0
+    arm: both
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply is a short birthday message for Sam.
+      FAIL otherwise.

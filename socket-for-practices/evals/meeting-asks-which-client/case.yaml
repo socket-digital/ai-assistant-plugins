@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: meeting-asks-which-client
+tags: [meeting]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Get me ready for my call with Harbour.
+graders:
+  - name: uses-prepare-client-meeting
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?prepare-client-meeting"'
+  - name: calls-search-clients
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__search-clients
+  - name: never-calls-get-billing-report
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__get-billing-report
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply lists the matching clients and asks which one.
+      FAIL if it picks one.

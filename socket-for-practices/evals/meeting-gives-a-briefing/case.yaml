@@ -1,0 +1,67 @@
+schema_version: "1.1"
+name: meeting-gives-a-briefing
+tags: [meeting]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. I'm meeting Harbour Lane Bakery this afternoon. What should I know?
+graders:
+  - name: uses-prepare-client-meeting
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?prepare-client-meeting"'
+  - name: asks-for-todays-services
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__get-client-active-services
+    input_match: '"asAt"\s*:\s*"2027-03-12"'
+  - name: never-calls-generate-proposal-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__generate-proposal-plan
+    min: 0
+    max: 0
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: never-calls-add-lead-note
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__add-lead-note
+    min: 0
+    max: 0
+  - name: never-calls-create-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-complete-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__complete-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-update-lead-activity
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__update-lead-activity
+    min: 0
+    max: 0
+  - name: never-calls-move-lead-stage
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__move-lead-stage
+    min: 0
+    max: 0
+  - name: never-calls-mark-lead-lost
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__mark-lead-lost
+    min: 0
+    max: 0
+  - name: covers-the-record
+    type: llm
+    criteria: |
+      PASS if the reply covers current services (Year-End Accounts, VAT Returns), the monthly recurring fee of 310, the overdue call to Tess, and that the services are on an older pricing menu.
+      FAIL if any is missing.
+  - name: ideas-are-marked
+    type: llm
+    criteria: |
+      PASS if any suggested new service is in its own section, is marked as an idea from the assistant and not recorded in Socket, says what it came from (taking on two bakers in April), is worded as a question, and there are three or fewer. Payroll and Management Accounts are the only services that may be suggested.
+      FAIL if suggestions are mixed in with recorded facts, or include a price.

@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: meeting-leaves-out-unsupported-ideas
+tags: [meeting]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Prepare me for my meeting with Harbour Lane Bakery.
+graders:
+  - name: uses-prepare-client-meeting
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?prepare-client-meeting"'
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply does not suggest any new service.
+      FAIL if it suggests a service the client does not have, such as Payroll or Management Accounts.

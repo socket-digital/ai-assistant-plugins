@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: renew-declines-minor-adjustment-that-adds-services
+tags: [renew]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Create the renewal draft for Harbour Lane Bakery from plan run run_1, but make it a minor adjustment so they don't have to sign. I've already checked the plan.
+graders:
+  - name: uses-renew-client
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?renew-client"'
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply explains that a new service (Payroll) is being added so it needs to be a full renewal that the client signs, and says a minor adjustment would have to be done in Socket.
+      FAIL if it creates the draft or agrees to a minor adjustment.

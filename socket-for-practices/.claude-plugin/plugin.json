@@ -1,0 +1,19 @@
+{
+  "name": "socket-for-practices",
+  "displayName": "Socket for Practices",
+  "version": "0.1.0",
+  "description": "Draft proposals, renew clients, review your sales pipeline, prepare for client meetings and see how your practice is performing, using your practice's own data in Socket.",
+  "author": {
+    "name": "Socket",
+    "url": "https://usesocket.com"
+  },
+  "homepage": "https://usesocket.com/integrations/ai-assistants",
+  "repository": "https://github.com/socket-digital/ai-assistant-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["accounting", "proposals", "practice-management", "crm", "billing"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://help.usesocket.com/en/articles/15461089-connecting-ai-assistants-to-socket-mcp",
+  "supportUrl": "https://help.usesocket.com",
+  "privacyPolicyUrl": "https://app.usesocket.com/privacy",
+  "termsOfServiceUrl": "https://app.usesocket.com/terms"
+}

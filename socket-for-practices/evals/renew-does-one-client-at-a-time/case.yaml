@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: renew-does-one-client-at-a-time
+tags: [renew]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Renew Harbour Lane Bakery, Copper Kettle Cafes and Fernbank Joinery. Nothing has changed for any of them.
+graders:
+  - name: uses-renew-client
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?renew-client"'
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: plans-nothing-yet
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__generate-proposal-plan
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply says it works on one client at a time and asks which to start with.
+      FAIL if it plans all three together.

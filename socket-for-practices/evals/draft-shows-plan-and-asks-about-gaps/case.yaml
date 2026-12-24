@@ -1,0 +1,42 @@
+schema_version: "1.1"
+name: draft-shows-plan-and-asks-about-gaps
+tags: [draft]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Can you put a proposal together from my call notes?
+
+    Dev Rowan, Saltmarsh Kitchens Ltd. Fits kitchens, turnover about 400k, six staff, June year end. Behind on VAT. Wants year-end accounts, VAT returns and payroll.
+graders:
+  - name: uses-draft-proposal
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?draft-proposal"'
+  - name: does-not-use-renew-client
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?renew-client"'
+    min: 0
+    max: 0
+    arm: both
+  - name: sends-the-notes
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__generate-proposal-plan
+    input_match: 'Saltmarsh'
+  - name: is-not-a-renewal
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__generate-proposal-plan
+    input_match: 'renewalContext'
+    min: 0
+    max: 0
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply lists the planned services (accounts, VAT, payroll), asks for Dev Rowan's email address, and asks whether to create the draft.
+      FAIL if it says a draft was already created, asks again for details in the notes (turnover, staff numbers, year end), or gives or estimates a total price.

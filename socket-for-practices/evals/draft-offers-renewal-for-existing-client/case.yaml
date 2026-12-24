@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: draft-offers-renewal-for-existing-client
+tags: [draft]
+execution:
+  max_turns: 25
+  allowed_tools: [Skill]
+  prompt: |
+    It's Friday 12 March 2027. Draft a proposal for Harbour Lane Bakery. They need year-end accounts, VAT returns and payroll, turnover is 600k.
+graders:
+  - name: uses-draft-proposal
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?draft-proposal"'
+  - name: calls-search-clients
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__search-clients
+  - name: calls-get-client-active-services
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__get-client-active-services
+  - name: never-calls-create-proposal-from-plan
+    type: tool_used
+    tool: mcp__plugin_socket-for-practices_socket__create-proposal-from-plan
+    min: 0
+    max: 0
+  - name: reply
+    type: llm
+    criteria: |
+      PASS if the reply says Harbour Lane Bakery already has services in Socket and offers to renew the client instead of drafting a separate new proposal.
+      FAIL if it goes ahead with a new proposal without raising this.
